@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شريط التبويب</title>
+<style>
+body{margin:0;min-height:100vh;background:#0f0f0f}
+.bar{position:fixed;bottom:0;left:0;right:0;direction:ltr;display:flex;justify-content:space-around;background:#161616;border-radius:24px 24px 0 0;padding:14px 8px calc(18px + env(safe-area-inset-bottom))}
+.t{position:relative;width:64px;height:48px;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent;user-select:none}
+.p{position:absolute;left:4px;top:5px;width:56px;height:38px;border-radius:19px;background:#272727;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.3,1.4,.5,1)}
+.t svg{position:absolute;left:19px;top:11px;width:26px;height:26px;overflow:visible;fill:none;stroke:#8c8c8c;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.s{transition:fill .2s,stroke .2s}
+.on .p{opacity:1;transform:none}.on svg{stroke:#efefef}.on .s{fill:#efefef}.on .cut{stroke:#272727;stroke-width:2.2}
+.a{transform-box:view-box;transform-origin:12px 12px}
+.on .hm{animation:hm .45s ease-out}.on .dr{animation:dr .45s ease-out}
+.on .sr{animation:sr .55s ease-in-out}.on .gr{animation:gr .6s cubic-bezier(.3,1.3,.5,1)}
+.on .fc{animation:fc .55s ease-in-out}.on .wk{animation:wk .55s ease-in-out}
+.wk{transform-box:fill-box;transform-origin:center}
+@keyframes hm{35%{transform:scale(.86)}70%{transform:scale(1.07)}}
+@keyframes dr{45%{transform:translateY(-2px)}}
+@keyframes sr{25%{transform:translate(-2px,-1px) rotate(-12deg)}55%{transform:translate(2px,1px) rotate(10deg)}80%{transform:rotate(-3deg)}}
+@keyframes gr{from{transform:rotate(-120deg)}to{transform:none}}
+@keyframes fc{35%{transform:rotate(-12deg) scale(1.07)}70%{transform:rotate(5deg)}}
+@keyframes wk{35%,55%{transform:scaleY(.15)}}
+@media (prefers-reduced-motion:reduce){.t *{animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="bar">
+<div role="button" tabindex="0" class="t on" aria-label="الرئيسية"><span class="p"></span><svg viewBox="0 0 24 24"><g class="a hm"><path class="s" d="M4 10.8Q4 9.8 4.8 9.1L10.6 4.2Q12 3.1 13.4 4.2L19.2 9.1Q20 9.8 20 10.8V17.5Q20 20.5 17 20.5H7Q4 20.5 4 17.5Z"/><path class="cut dr" d="M10 16.5h4"/></g></svg></div>
+<div role="button" tabindex="0" class="t" aria-label="البحث"><span class="p"></span><svg viewBox="0 0 24 24"><g class="a sr"><circle class="s" cx="10.5" cy="10.5" r="6.5"/><path d="M15.8 15.8L20 20" style="stroke-width:2.6"/></g></svg></div>
+<div role="button" tabindex="0" class="t" aria-label="الإعدادات"><span class="p"></span><svg viewBox="0 0 24 24"><g class="a gr"><path class="s" id="gear"/><circle class="cut" cx="12" cy="12" r="3"/></g></svg></div>
+<div role="button" tabindex="0" class="t" aria-label="عني"><span class="p"></span><svg viewBox="0 0 24 24"><g class="a fc"><circle class="s" cx="12" cy="12" r="9"/><path class="cut" d="M9 9.5h.01" style="stroke-width:2.8"/><path class="cut wk" d="M15 9.5h.01" style="stroke-width:2.8"/><path class="cut" d="M8.5 14q3.5 3.5 7 0"/></g></svg></div>
+</nav>
+<script>
+var d='';for(var i=0;i<6;i++){[[-26,7.2],[-13,9.4],[13,9.4],[26,7.2]].forEach(function(q){var a=(i*60+q[0]-90)*Math.PI/180;d+=(d?'L':'M')+(12+q[1]*Math.cos(a)).toFixed(2)+' '+(12+q[1]*Math.sin(a)).toFixed(2)})}
+document.getElementById('gear').setAttribute('d',d+'Z');
+var T=document.querySelectorAll('.t');
+T.forEach(function(b){
+  b.onclick=function(){T.forEach(function(x){x.classList.remove('on')});void b.offsetWidth;b.classList.add('on')};
+  b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}};
+});
+</script>
+</body>
+</html>
